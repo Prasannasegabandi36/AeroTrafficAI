@@ -26,6 +26,7 @@ Model checkpoints and original dataset images
 are not bundled with this repository.
 
 Model source:
+
 https://huggingface.co/Polymanius/skyPeak-11n
 
 Dataset source:
