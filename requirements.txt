@@ -1,0 +1,33 @@
+# AeroTraffic AI - Python Dependencies
+# Python 3.11
+
+# Backend API
+fastapi==0.165.1
+uvicorn==0.55.0
+python-multipart==0.0.34
+pydantic==2.14.4
+
+# Deep Learning
+torch==2.11.0
+torchvision==0.26.0
+ultralytics==8.4.226
+
+# Small Object Detection
+sahi==0.14.1
+
+# Computer Vision
+opencv-python==5.1.0.95
+pillow==13.0.0
+numpy==2.4.6
+
+# Data Analysis and Evaluation
+pandas==3.1.2
+matplotlib==3.11.2
+tqdm==4.70.1
+
+# Model Download
+huggingface_hub==2.5.0
+requests==2.34.2
+
+# Configuration
+PyYAML==6.0.4

@@ -1,0 +1,56 @@
+
+# Python virtual environment
+.venv/
+venv/
+env/
+
+# Python cache
+__pycache__/
+*.pyc
+*.pyo
+.pytest_cache/
+
+# Node.js
+node_modules/
+frontend/node_modules/
+frontend/dist/
+dist/
+
+# Dataset
+dataset/
+
+# Model weights
+models/
+*.pt
+*.pth
+*.onnx
+*.ckpt
+
+# Sample imagery pending license verification
+frontend/public/assets/sample-traffic.png
+frontend/public/assets/sample-traffic.jpg
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# IDE files
+.vscode/
+.idea/
+
+# System files
+.DS_Store
+Thumbs.db
+
+# Temporary files
+*.log
+*.tmp
+*.zip
+
+# Dataset-derived evaluation images
+results/*.jpg
+results/*.jpeg
+results/*.png

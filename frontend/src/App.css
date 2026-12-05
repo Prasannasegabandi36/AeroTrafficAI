@@ -1,0 +1,1331 @@
+
+/* ========================================
+   AEROTRAFFIC AI
+   PREMIUM AUTOMOTIVE INTERFACE
+======================================== */
+
+.app {
+  max-width: 1500px;
+  margin: auto;
+  padding: 28px;
+  color: #f1f5f9;
+  font-family: Inter, Arial, sans-serif;
+}
+
+.app * {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: #080f1b;
+  color: #f1f5f9;
+}
+
+/* ========================================
+   HEADER
+======================================== */
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 24px;
+  border-bottom: 1px solid #263449;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.brand-logo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 56px;
+  height: 56px;
+  border-radius: 16px;
+  color: #38bdf8;
+  background: linear-gradient(
+    145deg, #164e63, #0b192b
+  );
+  border: 1px solid #155e75;
+  box-shadow: 0 0 22px #38bdf820;
+}
+
+.brand h1 {
+  font-size: 27px;
+  color: #f8fafc;
+  margin: 0;
+  font-weight: 800;
+  letter-spacing: -0.8px;
+}
+
+.brand h1 span {
+  color: #38bdf8;
+}
+
+.brand p {
+  margin: 5px 0 0;
+  color: #94a3b8;
+  font-size: 12px;
+  letter-spacing: 0.5px;
+}
+
+.tag {
+  color: #38bdf8;
+  background: #0c2638;
+  border: 1px solid #164e63;
+  padding: 9px 15px;
+  border-radius: 8px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+}
+
+/* ========================================
+   AERIAL TRAFFIC HERO
+======================================== */
+
+.hero {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  min-height: 330px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 38px;
+  margin-top: 25px;
+  border: 1px solid #263c52;
+  border-radius: 22px;
+
+  background:
+    linear-gradient(
+      90deg,
+      rgba(8, 15, 28, 0.98) 0%,
+      rgba(8, 15, 28, 0.91) 40%,
+      rgba(8, 15, 28, 0.55) 75%,
+      rgba(8, 15, 28, 0.30) 100%
+    ),
+    var(--hero-image),
+    #101e32;
+
+  background-size: cover;
+  background-position: center;
+}
+
+.hero::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(
+      #38bdf808 1px,
+      transparent 1px
+    ),
+    linear-gradient(
+      90deg,
+      #38bdf808 1px,
+      transparent 1px
+    );
+  background-size: 35px 35px;
+  pointer-events: none;
+  z-index: -1;
+}
+
+.eyebrow {
+  color: #38bdf8;
+  font-size: 11px;
+  letter-spacing: 2px;
+  font-weight: 700;
+}
+
+.hero h2 {
+  font-size: clamp(34px, 5vw, 60px);
+  margin: 15px 0;
+  letter-spacing: -2px;
+  font-weight: 800;
+  line-height: 1.08;
+  color: #f8fafc;
+}
+
+.hero h2 span {
+  color: #38bdf8;
+}
+
+.hero p {
+  color: #cbd5e1;
+  line-height: 1.8;
+  max-width: 600px;
+  font-size: 15px;
+  margin: 0;
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 24px;
+}
+
+.hero-actions button {
+  min-height: 44px;
+}
+
+.app .hero-sample {
+  color: #7dd3fc;
+  background: #102b40cc;
+  border: 1px solid #38bdf8;
+}
+
+.hero-features {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px;
+  margin-top: 22px;
+}
+
+.hero-features span {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: #cbd5e1;
+  font-size: 11px;
+}
+
+.hero-features svg {
+  color: #38bdf8;
+}
+
+/* ========================================
+   COLOURFUL AUTOMOTIVE STATISTICS
+======================================== */
+
+.stats,
+.automotive-stats {
+  display: grid;
+  grid-template-columns:
+    repeat(4, minmax(0, 1fr));
+  gap: 18px;
+  margin: 26px 0;
+}
+
+.auto-stat {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  min-width: 0;
+  min-height: 225px;
+  padding: 22px;
+  border: 1px solid var(--accent);
+  border-radius: 20px;
+  background: var(--card-bg);
+  box-shadow: 0 8px 30px #00000025;
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+.auto-stat::before {
+  content: "";
+  position: absolute;
+  top: -60px;
+  right: -60px;
+  width: 200px;
+  height: 200px;
+  background: var(--accent);
+  filter: blur(80px);
+  opacity: 0.15;
+  z-index: -1;
+  pointer-events: none;
+}
+
+.auto-stat::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 20px;
+  right: 20px;
+  height: 2px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    var(--accent),
+    transparent
+  );
+  opacity: 0.65;
+  pointer-events: none;
+}
+
+.auto-stat:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 12px 35px var(--glow);
+}
+
+/* BLUE CARD */
+
+.detected-card {
+  --accent: #60a5fa;
+  --glow: #2563eb45;
+  --card-bg: linear-gradient(
+    145deg,
+    #153654,
+    #0b182b
+  );
+}
+
+/* GREEN CARD */
+
+.corrected-card {
+  --accent: #4ade80;
+  --glow: #22c55e45;
+  --card-bg: linear-gradient(
+    145deg,
+    #153b2c,
+    #0a2019
+  );
+}
+
+/* ORANGE CARD */
+
+.review-card {
+  --accent: #fbbf24;
+  --glow: #f59e0b45;
+  --card-bg: linear-gradient(
+    145deg,
+    #493219,
+    #21180f
+  );
+}
+
+/* PURPLE CARD */
+
+.speed-card {
+  --accent: #c4b5fd;
+  --glow: #8b5cf645;
+  --card-bg: linear-gradient(
+    145deg,
+    #382659,
+    #1a142d
+  );
+}
+
+/* ========================================
+   AUTOMOTIVE ILLUSTRATIONS
+======================================== */
+
+.car-art {
+  display: block;
+  width: 135px;
+  max-width: 100%;
+  height: 90px;
+  margin: 0 0 12px auto;
+  filter: drop-shadow(
+    0 5px 8px var(--glow, #2563eb30)
+  );
+  transition: transform 0.3s ease;
+}
+
+.auto-stat:hover .car-art {
+  transform: translateX(-5px) scale(1.08);
+}
+
+.auto-stat-content {
+  position: relative;
+}
+
+.stat-category {
+  display: block;
+  font-size: 9px;
+  letter-spacing: 1.3px;
+  font-weight: 700;
+  color: var(--accent);
+  margin-bottom: 9px;
+}
+
+.auto-stat h3 {
+  font-size: clamp(30px, 3vw, 44px);
+  font-weight: 800;
+  color: var(--accent);
+  margin: 0 0 8px;
+  line-height: 1.1;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+
+.auto-stat h4 {
+  color: #f8fafc;
+  font-size: 16px;
+  font-weight: 600;
+  margin: 0 0 7px;
+}
+
+.auto-stat p {
+  color: #aab8cc;
+  font-size: 12px;
+  line-height: 1.5;
+  margin: 0;
+}
+
+/* ========================================
+   MAIN WORKSPACE
+======================================== */
+
+.workspace {
+  display: grid;
+  grid-template-columns:
+    300px minmax(0, 1fr);
+  gap: 22px;
+  align-items: start;
+}
+
+.panel {
+  min-width: 0;
+  background: linear-gradient(
+    145deg,
+    #142135,
+    #101a2a
+  );
+  border: 1px solid #2a3b51;
+  border-radius: 18px;
+  padding: 22px;
+  box-shadow: 0 8px 25px #00000020;
+}
+
+.panel h3 {
+  margin: 0 0 20px;
+  font-size: 17px;
+  color: #f1f5f9;
+  font-weight: 700;
+}
+
+.controls {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.controls > label:not(.upload) {
+  color: #cbd5e1;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+/* ========================================
+   UPLOAD IMAGE
+======================================== */
+
+.upload {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  padding: 30px 12px;
+  border: 2px dashed #36546d;
+  border-radius: 14px;
+  text-align: center;
+  cursor: pointer;
+  background: linear-gradient(
+    145deg,
+    #10263a,
+    #0b1424
+  );
+  transition: all 0.25s ease;
+}
+
+.upload:hover,
+.upload:focus-within,
+.upload.dragging {
+  border-color: #38bdf8;
+  background: #123047;
+  box-shadow: 0 0 20px #38bdf815;
+}
+
+.upload svg {
+  color: #38bdf8;
+  filter: drop-shadow(
+    0 0 8px #38bdf840
+  );
+}
+
+.upload strong {
+  font-size: 14px;
+  color: #e2e8f0;
+}
+
+.upload small,
+.filename {
+  font-size: 12px;
+  color: #94a3b8;
+  overflow-wrap: anywhere;
+}
+
+.filename {
+  padding: 10px 12px;
+  background: #0b1424;
+  border: 1px solid #263449;
+  border-radius: 8px;
+  margin: 0;
+  color: #38bdf8;
+}
+
+.upload input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  opacity: 0;
+  overflow: hidden;
+}
+
+/* ========================================
+   SAMPLE IMAGE BUTTON
+======================================== */
+
+.app .sample-button {
+  display: flex;
+  justify-content: flex-start;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  padding: 12px;
+  background: linear-gradient(
+    135deg,
+    #153654,
+    #0b182b
+  );
+  border: 1px solid #2563eb;
+  border-radius: 12px;
+  text-align: left;
+}
+
+.sample-button .car-art {
+  width: 65px;
+  height: 45px;
+  margin: 0;
+  flex-shrink: 0;
+}
+
+.sample-button span {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.sample-button strong {
+  color: #60a5fa;
+  font-size: 13px;
+}
+
+.sample-button small {
+  color: #94a3b8;
+  font-size: 10px;
+  line-height: 1.5;
+}
+
+.app .sample-button:hover:not(:disabled) {
+  background: #153654;
+  border-color: #60a5fa;
+  box-shadow: 0 0 18px #2563eb30;
+}
+
+/* ========================================
+   MODEL SELECTION
+======================================== */
+
+.app select {
+  width: 100%;
+  background: #0b1424;
+  color: #e2e8f0;
+  padding: 13px;
+  border: 1px solid #334155;
+  border-radius: 10px;
+  font-size: 13px;
+  cursor: pointer;
+  outline: none;
+  transition: border-color 0.2s ease;
+}
+
+.app select:hover,
+.app select:focus {
+  border-color: #38bdf8;
+}
+
+.app select option {
+  background: #111c2e;
+  color: #e2e8f0;
+}
+
+/* ========================================
+   BUTTONS
+======================================== */
+
+.app button {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  padding: 11px 15px;
+  background: #1b2a3e;
+  border: 1px solid #334155;
+  color: #e2e8f0;
+  border-radius: 9px;
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 13px;
+  transition:
+    background 0.2s ease,
+    border-color 0.2s ease,
+    color 0.2s ease,
+    transform 0.2s ease;
+}
+
+.app button:hover:not(:disabled),
+.app button.active {
+  border-color: #38bdf8;
+  color: #38bdf8;
+  background: #123047;
+}
+
+.app button:active:not(:disabled) {
+  transform: scale(0.97);
+}
+
+.app button:focus-visible,
+.app select:focus-visible {
+  outline: 2px solid #7dd3fc;
+  outline-offset: 3px;
+}
+
+.app button.primary {
+  background: linear-gradient(
+    135deg,
+    #0284c7,
+    #0e7490
+  );
+  color: white;
+  border: 1px solid #38bdf850;
+  padding: 15px;
+  border-radius: 11px;
+  font-size: 14px;
+  box-shadow: 0 5px 20px #0284c730;
+}
+
+.app button.primary:hover:not(:disabled) {
+  background: linear-gradient(
+    135deg,
+    #0369a1,
+    #0891b2
+  );
+  color: white;
+  box-shadow: 0 5px 25px #0284c750;
+}
+
+.app button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.analyze-button {
+  width: 100%;
+}
+
+/* ========================================
+   MODEL INFORMATION
+======================================== */
+
+.explanation {
+  background: #0b1424;
+  border-left: 3px solid #38bdf8;
+  padding: 16px;
+  border-radius: 8px;
+}
+
+.explanation h4 {
+  margin: 0 0 10px;
+  color: #38bdf8;
+  font-size: 13px;
+}
+
+.explanation strong {
+  color: #e2e8f0;
+  font-size: 14px;
+}
+
+.explanation p,
+.hint {
+  color: #94a3b8;
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.explanation p {
+  margin: 8px 0 0;
+}
+
+/* ========================================
+   AERIAL IMAGE VIEWER
+======================================== */
+
+.panel-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.panel-heading h3 {
+  margin: 0;
+}
+
+.workspace-status {
+  color: #38bdf8;
+  background: #102b40;
+  border: 1px solid #164e63;
+  padding: 6px 10px;
+  border-radius: 6px;
+  font-size: 11px;
+}
+
+.image-scroll {
+  position: relative;
+  width: 100%;
+  max-height: 750px;
+  overflow: auto;
+  border-radius: 12px;
+  background: #080f1a;
+  border: 1px solid #334155;
+}
+
+.image-stage {
+  position: relative;
+  width: 100%;
+  max-width: none;
+  overflow: hidden;
+  background: #080f1a;
+}
+
+.image-stage img {
+  width: 100%;
+  max-width: none;
+  height: auto;
+  display: block;
+  user-select: none;
+}
+
+.overlay {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  touch-action: none;
+  user-select: none;
+}
+
+.overlay.add {
+  cursor: crosshair;
+}
+
+.overlay.remove {
+  cursor: pointer;
+}
+
+/* ========================================
+   EMPTY WORKSPACE
+======================================== */
+
+.empty {
+  min-height: 390px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 25px;
+  color: #64748b;
+  border: 1px dashed #334155;
+  border-radius: 14px;
+  text-align: center;
+  background:
+    radial-gradient(
+      circle at center,
+      #16334b55,
+      transparent 65%
+    ),
+    #0b1424;
+}
+
+.empty-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 110px;
+  height: 110px;
+  background: #123047;
+  border: 1px solid #164e63;
+  border-radius: 30px;
+  color: #38bdf8;
+  box-shadow: 0 0 30px #38bdf815;
+}
+
+.empty-icon svg {
+  filter: drop-shadow(
+    0 0 15px #38bdf835
+  );
+}
+
+.empty h3 {
+  margin: 22px 0 0;
+  color: #cbd5e1;
+  font-size: 19px;
+}
+
+.empty p {
+  color: #94a3b8;
+  font-size: 13px;
+  line-height: 1.6;
+  max-width: 330px;
+}
+
+.app .empty-sample {
+  color: #7dd3fc;
+  border-color: #155e75;
+  background: #102b40;
+  margin-top: 8px;
+}
+
+/* ========================================
+   ZOOM CONTROLS
+======================================== */
+
+.zoom-controls {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.zoom-controls span {
+  color: #94a3b8;
+  font-size: 12px;
+  min-width: 45px;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+
+.zoom-controls button {
+  padding: 8px 11px;
+  font-size: 11px;
+}
+
+/* ========================================
+   LOADING ANIMATION
+======================================== */
+
+.spinner {
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  from {
+    transform: rotate(0deg);
+  }
+
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.analysis-loading {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #08111d70;
+  overflow: hidden;
+}
+
+.loading-message {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  padding: 24px;
+  border: 1px solid #38bdf8;
+  border-radius: 16px;
+  background: #0b192be8;
+  color: #38bdf8;
+  box-shadow: 0 0 35px #38bdf830;
+  text-align: center;
+  max-width: 90%;
+}
+
+.loading-message strong {
+  color: #f1f5f9;
+  font-size: 15px;
+}
+
+.loading-message small {
+  color: #94a3b8;
+  font-size: 12px;
+}
+
+.scan-animation {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: #22d3ee;
+  box-shadow:
+    0 0 20px #22d3ee,
+    0 0 50px #22d3ee;
+  animation: scan 2.5s ease-in-out infinite;
+}
+
+@keyframes scan {
+  0% {
+    top: 0;
+  }
+
+  50% {
+    top: calc(100% - 3px);
+  }
+
+  100% {
+    top: 0;
+  }
+}
+
+/* ========================================
+   MANUAL CORRECTION TOOLBAR
+======================================== */
+
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+  margin-top: 18px;
+  padding: 12px;
+  border-radius: 12px;
+  border: 1px solid #263449;
+  background: #0b1424;
+}
+
+.toolbar button {
+  flex: 1;
+  white-space: nowrap;
+}
+
+.toolbar button.active {
+  background: #12384b;
+  border-color: #38bdf8;
+  color: #7dd3fc;
+}
+
+.hint {
+  padding: 10px 12px;
+  background: #0b1424;
+  border-radius: 8px;
+}
+
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px;
+  font-size: 12px;
+  padding: 12px 0 4px;
+}
+
+.green {
+  color: #4ade80;
+}
+
+.yellow {
+  color: #facc15;
+}
+
+.blue {
+  color: #38bdf8;
+}
+
+/* ========================================
+   ERROR MESSAGES
+======================================== */
+
+.error {
+  color: #fca5a5;
+  background: #450a0a;
+  border: 1px solid #991b1b;
+  padding: 13px;
+  border-radius: 9px;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+/* ========================================
+   DETECTION DETAILS TABLE
+======================================== */
+
+.detections {
+  margin-top: 24px;
+}
+
+.table-wrap {
+  overflow: auto;
+  max-height: 420px;
+  border-radius: 10px;
+  border: 1px solid #263449;
+}
+
+.app table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+.app th,
+.app td {
+  padding: 15px;
+  border-bottom: 1px solid #263449;
+  font-size: 13px;
+  white-space: nowrap;
+}
+
+.app th {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  color: #94a3b8;
+  background: #0b1424;
+  font-weight: 600;
+}
+
+.app tbody tr {
+  transition: background 0.2s ease;
+}
+
+.app tbody tr:hover {
+  background: #1a2b40;
+}
+
+.table-car {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+}
+
+.table-car svg {
+  color: #38bdf8;
+}
+
+.status-pill {
+  display: inline-block;
+  padding: 6px 10px;
+  border-radius: 6px;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.status-pill.green {
+  background: #14532d50;
+  border: 1px solid #166534;
+}
+
+.status-pill.yellow {
+  background: #713f1250;
+  border: 1px solid #854d0e;
+}
+
+.status-pill.blue {
+  background: #164e6350;
+  border: 1px solid #155e75;
+}
+
+.app td button {
+  padding: 7px 12px;
+  font-size: 12px;
+}
+
+.app td button:hover {
+  color: #f87171;
+  border-color: #ef4444;
+  background: #450a0a;
+}
+
+/* ========================================
+   FOOTER
+======================================== */
+
+.app footer {
+  color: #94a3b8;
+  text-align: center;
+  font-size: 12px;
+  padding: 30px 15px;
+  margin-top: 25px;
+  border-top: 1px solid #263449;
+  line-height: 1.8;
+}
+
+.footer-brand {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  color: #38bdf8;
+  font-size: 16px;
+}
+
+.app footer p {
+  color: #94a3b8;
+  font-size: 11px;
+}
+
+.app footer > span {
+  display: inline-block;
+  margin-top: 8px;
+  color: #38bdf8;
+  font-size: 11px;
+  letter-spacing: 1px;
+}
+
+/* ========================================
+   SCROLLBAR
+======================================== */
+
+.app ::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+
+.app ::-webkit-scrollbar-track {
+  background: #0b1424;
+}
+
+.app ::-webkit-scrollbar-thumb {
+  background: #334155;
+  border-radius: 10px;
+}
+
+.app ::-webkit-scrollbar-thumb:hover {
+  background: #475569;
+}
+
+/* ========================================
+   TABLET RESPONSIVE DESIGN
+======================================== */
+
+@media (max-width: 1100px) {
+
+  .automotive-stats {
+    grid-template-columns:
+      repeat(2, minmax(0, 1fr));
+  }
+
+  .workspace {
+    grid-template-columns:
+      270px minmax(0, 1fr);
+  }
+
+}
+
+@media (max-width: 850px) {
+
+  .workspace {
+    grid-template-columns: 1fr;
+  }
+
+  .app {
+    padding: 16px;
+  }
+
+  .hero {
+    padding: 30px 24px;
+  }
+
+  .empty {
+    min-height: 300px;
+  }
+
+}
+
+/* ========================================
+   MOBILE RESPONSIVE DESIGN
+======================================== */
+
+@media (max-width: 550px) {
+
+  .automotive-stats {
+    grid-template-columns:
+      repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  .auto-stat {
+    padding: 15px;
+    min-height: 200px;
+    border-radius: 14px;
+  }
+
+  .car-art {
+    width: 95px;
+    height: 65px;
+  }
+
+  .auto-stat h3 {
+    font-size: 28px;
+  }
+
+  .auto-stat h4 {
+    font-size: 13px;
+  }
+
+  .auto-stat p {
+    font-size: 11px;
+  }
+
+  .stat-category {
+    font-size: 8px;
+    letter-spacing: 0.5px;
+  }
+
+  .hero {
+    min-height: 300px;
+    padding: 25px 18px;
+    background-position: 65% center;
+  }
+
+  .hero h2 {
+    font-size: 36px;
+    letter-spacing: -1px;
+  }
+
+  .hero p {
+    font-size: 13px;
+  }
+
+  .eyebrow {
+    font-size: 9px;
+    letter-spacing: 1px;
+  }
+
+  .hero-actions {
+    flex-direction: column;
+  }
+
+  .hero-actions button {
+    width: 100%;
+  }
+
+  .hero-features {
+    gap: 10px;
+  }
+
+  .hero-features span {
+    font-size: 10px;
+  }
+
+  .header {
+    align-items: flex-start;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  .brand {
+    gap: 10px;
+  }
+
+  .brand h1 {
+    font-size: 21px;
+  }
+
+  .brand-logo {
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+  }
+
+  .brand-logo svg {
+    width: 23px;
+    height: 23px;
+  }
+
+  .tag {
+    font-size: 9px;
+    padding: 7px;
+  }
+
+  .panel {
+    padding: 14px;
+    border-radius: 13px;
+  }
+
+  .toolbar {
+    gap: 7px;
+    padding: 9px;
+  }
+
+  .toolbar button {
+    font-size: 11px;
+    padding: 9px;
+  }
+
+  .empty {
+    min-height: 260px;
+  }
+
+  .empty-icon {
+    width: 85px;
+    height: 85px;
+    border-radius: 22px;
+  }
+
+  .empty-icon svg {
+    width: 42px;
+    height: 42px;
+  }
+
+}
+
+@media (max-width: 350px) {
+
+  .automotive-stats {
+    grid-template-columns: 1fr;
+  }
+
+}
+
+/* ========================================
+   ACCESSIBILITY
+======================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+  .auto-stat,
+  .car-art,
+  .app button,
+  .upload {
+    transition: none;
+  }
+
+  .auto-stat:hover,
+  .auto-stat:hover .car-art,
+  .app button:active {
+    transform: none;
+  }
+
+  .spinner,
+  .scan-animation {
+    animation: none;
+  }
+
+}
