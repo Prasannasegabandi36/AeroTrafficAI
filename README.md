@@ -1,7 +1,7 @@
 
 <div align="center">
 
-# 🚘 AeroTraffic AI
+# 🚘 AeroTraffic AI Counter
 
 ### Intelligence from Above
 
